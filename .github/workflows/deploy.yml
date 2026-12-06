@@ -7,7 +7,7 @@ jobs:
     steps:
       - name: Recuperer l archive
         run: |
-          curl -fL --retry 3 -o site.zip "https://drive.usercontent.google.com/download?id=10LNYyRISFmZC_-5gKIP3nDoEXK0iGDfG&export=download&confirm=t"
+          curl -fL --retry 3 -o site.zip "${{ vars.ZIP_URL }}"
           unzip -tq site.zip
       - name: Dezipper
         run: |
