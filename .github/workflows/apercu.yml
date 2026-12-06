@@ -1,0 +1,24 @@
+name: Apercu Zayen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  apercu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer l archive
+        run: |
+          curl -fL --retry 3 -o site.zip "https://drive.usercontent.google.com/download?id=10LNYyRISFmZC_-5gKIP3nDoEXK0iGDfG&export=download&confirm=t"
+          unzip -tq site.zip
+      - name: Dezipper
+        run: |
+          mkdir -p dist
+          unzip -q -o site.zip -d dist
+          test -f dist/index.html
+      - name: Publier l apercu
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ vars.CLOUDFLARE_API_TOKEN }}
+          accountId: 0b3b34ccb4b30f39bca4b76f20d8d07a
+          command: pages deploy dist --project-name=zayen --branch=apercu
