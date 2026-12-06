@@ -1,0 +1,26 @@
+name: Publier Zayen sur Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer l archive
+        run: |
+          curl -fL --retry 3 -o site.zip "https://drive.usercontent.google.com/download?id=1UhQIpEdkulKu0X-UNXaX0swgUi2peDbs&export=download&confirm=t"
+          ls -l site.zip
+          unzip -tq site.zip
+      - name: Dezipper
+        run: |
+          mkdir -p dist
+          unzip -q -o site.zip -d dist
+          test -f dist/index.html
+          find dist -type f | wc -l
+      - name: Publier
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ vars.CLOUDFLARE_API_TOKEN }}
+          accountId: 0b3b34ccb4b30f39bca4b76f20d8d07a
+          command: pages deploy dist --project-name=zayen --branch=main
